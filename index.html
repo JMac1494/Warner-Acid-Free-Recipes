@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooking for Comfort — Acid-Free Recipe Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2C4A3E;
+    --forest-deep: #1A2E27;
+    --sage: #6B8F71;
+    --sage-light: #A8C5AD;
+    --cream: #F7F3EC;
+    --cream-dark: #EDE7DB;
+    --gold: #B8860B;
+    --gold-light: #E8D5A3;
+    --text: #2A2A2A;
+    --text-light: #5A5A5A;
+    --white: #FFFFFF;
+    --tab-radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--forest-deep);
+    color: var(--white);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(107,143,113,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  header p {
+    font-size: 15px;
+    color: var(--sage-light);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .header-strip {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .strip-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--sage-light);
+  }
+
+  /* AVOID BANNER */
+  .avoid-banner {
+    background: var(--forest);
+    color: var(--white);
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--sage-light);
+  }
+
+  .avoid-banner strong {
+    color: var(--gold-light);
+  }
+
+  /* TABS CONTAINER */
+  .tabs-wrapper {
+    background: var(--forest-deep);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-wrapper::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    min-width: max-content;
+    padding: 0 12px;
+  }
+
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--sage-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .tab-btn:hover {
+    color: var(--white);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .tab-btn.active {
+    color: var(--white);
+    border-bottom-color: var(--gold-light);
+  }
+
+  .tab-flag {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* CUISINE HEADER */
+  .cuisine-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding: 28px;
+    background: var(--white);
+    border-radius: 16px;
+    border-left: 5px solid var(--forest);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .cuisine-hero-icon {
+    font-size: 48px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .cuisine-hero-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--forest-deep);
+    margin-bottom: 6px;
+  }
+
+  .cuisine-hero-text p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* RECIPE GRID */
+  .recipes-grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  /* RECIPE CARD */
+  .recipe-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    transition: box-shadow 0.2s;
+  }
+
+  .recipe-card:hover {
+    box-shadow: 0 6px 28px rgba(0,0,0,0.11);
+  }
+
+  .recipe-header {
+    background: var(--forest);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .recipe-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .recipe-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .meta-pill {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--sage-light);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .recipe-body {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 0;
+  }
+
+  @media (max-width: 640px) {
+    .recipe-body { grid-template-columns: 1fr; }
+  }
+
+  .recipe-ingredients {
+    padding: 22px 20px;
+    background: var(--cream);
+    border-right: 1px solid var(--cream-dark);
+  }
+
+  @media (max-width: 640px) {
+    .recipe-ingredients { border-right: none; border-bottom: 1px solid var(--cream-dark); }
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+  }
+
+  .recipe-ingredients ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .recipe-ingredients li {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .recipe-ingredients li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+    font-weight: 700;
+  }
+
+  .recipe-method {
+    padding: 22px 24px;
+  }
+
+  .recipe-method ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .recipe-method li {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.65;
+    padding-left: 32px;
+    position: relative;
+  }
+
+  .recipe-method li .step-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    background: var(--forest);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .recipe-tip {
+    margin: 0 24px 20px;
+    background: linear-gradient(135deg, #FBF6E9, #F5EDCE);
+    border: 1px solid var(--gold-light);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .recipe-tip p {
+    font-size: 12.5px;
+    color: #7A5C00;
+    line-height: 1.6;
+  }
+
+  /* INTRO PANEL */
+  .intro-panel {
+    max-width: 800px;
+  }
+
+  .intro-panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--forest-deep);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  .intro-panel > p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .avoid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .avoid-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 16px;
+    border-top: 3px solid var(--forest);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+
+  .avoid-card h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  .avoid-card p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .flavour-section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 32px;
+  }
+
+  .flavour-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--forest-deep);
+    margin-bottom: 16px;
+  }
+
+  .flavour-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .flavour-tag {
+    background: var(--cream);
+    border: 1px solid var(--sage-light);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--forest);
+    font-weight: 500;
+  }
+
+  .cuisine-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .cuisine-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: all 0.18s;
+    text-align: left;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .cuisine-nav-btn:hover {
+    border-color: var(--sage);
+    background: var(--forest-deep);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .cuisine-nav-btn span:first-child { font-size: 22px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--forest-deep);
+    color: var(--sage-light);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  footer strong { color: var(--gold-light); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">A gentle guide to eating well</div>
+  <h1>Cooking for <em>Comfort</em></h1>
+  <p>Flavourful, nourishing recipes from around the world — free from acid triggers, gentle on the oesophagus.</p>
+  <div class="header-strip">
+    <span class="strip-pill">No tomatoes or citrus</span>
+    <span class="strip-pill">No butter or cream</span>
+    <span class="strip-pill">No bread or wheat</span>
+    <span class="strip-pill">No garlic or raw onion</span>
+    <span class="strip-pill">No chilli or mint</span>
+  </div>
+</header>
+
+<div class="avoid-banner">
+  <strong>Always follow your doctor's specific guidance.</strong> Individual triggers vary — keep a food diary when trying new dishes.
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" onclick="showTab('overview')" data-tab="overview">
+      <span class="tab-flag">🧭</span> Overview
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('classic')" data-tab="classic">
+      <span class="tab-flag">🇬🇧</span> Classic
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('japanese')" data-tab="japanese">
+      <span class="tab-flag">🇯🇵</span> Japanese
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('chinese')" data-tab="chinese">
+      <span class="tab-flag">🇨🇳</span> Chinese
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('thai')" data-tab="thai">
+      <span class="tab-flag">🇹🇭</span> Thai
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('korean')" data-tab="korean">
+      <span class="tab-flag">🇰🇷</span> Korean
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('middleeastern')" data-tab="middleeastern">
+      <span class="tab-flag">🌙</span> Middle Eastern
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('southasian')" data-tab="southasian">
+      <span class="tab-flag">🇮🇳</span> South Asian
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('mediterranean')" data-tab="mediterranean">
+      <span class="tab-flag">🫒</span> Mediterranean
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('latinamerican')" data-tab="latinamerican">
+      <span class="tab-flag">🌽</span> Latin American
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('african')" data-tab="african">
+      <span class="tab-flag">🌍</span> African
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('easterneuropean')" data-tab="easterneuropean">
+      <span class="tab-flag">🏔️</span> Eastern European
+    </button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="tab-panel active" id="panel-overview">
+    <div class="intro-panel">
+      <h2>Your acid-free kitchen, wherever you are</h2>
+      <p>This guide collects gentle, flavourful recipes from across the world — all designed for someone managing oesophagitis. Every dish avoids the most common triggers while still delivering real depth of flavour through herbs, mild spices, and careful technique.</p>
+
+      <div class="avoid-grid">
+        <div class="avoid-card">
+          <h4>Acidic foods</h4>
+          <p>Tomatoes, citrus fruit, vinegar, tamarind, and pickled ingredients</p>
+        </div>
+        <div class="avoid-card">
+          <h4>High-fat dairy</h4>
+          <p>Butter, cream, crème fraîche, and full-fat hard cheeses</p>
+        </div>
+        <div class="avoid-card">
+          <h4>Bread & wheat</h4>
+          <p>All bread, pastry, cakes, biscuits, and wheat-based binders</p>
+        </div>
+        <div class="avoid-card">
+          <h4>Alliums</h4>
+          <p>Garlic, raw white onion, red onion — leek greens and spring onion tops are fine in small amounts</p>
+        </div>
+        <div class="avoid-card">
+          <h4>Hot spices</h4>
+          <p>Chilli, large amounts of black pepper, paprika, harissa, hot sauce</p>
+        </div>
+        <div class="avoid-card">
+          <h4>Other triggers</h4>
+          <p>Chocolate, mint, coffee, alcohol, fizzy drinks, fish sauce, regular soy sauce in large amounts</p>
+        </div>
+      </div>
+
+      <div class="flavour-section">
+        <h3>Build flavour without triggers</h3>
+        <div class="flavour-tags">
+          <span class="flavour-tag">🌿 Fresh parsley</span>
+          <span class="flavour-tag">🌿 Fresh dill</span>
+          <span class="flavour-tag">🌿 Fresh thyme</span>
+          <span class="flavour-tag">🌿 Fresh basil</span>
+          <span class="flavour-tag">🌿 Fresh coriander</span>
+          <span class="flavour-tag">🫚 Olive oil</span>
+          <span class="flavour-tag">🫚 Sesame oil (finishing)</span>
+          <span class="flavour-tag">🥥 Coconut milk</span>
+          <span class="flavour-tag">✨ Mild white miso</span>
+          <span class="flavour-tag">✨ Low-sodium soy sauce</span>
+          <span class="flavour-tag">🌱 Ground turmeric</span>
+          <span class="flavour-tag">🌱 Fresh ginger (small)</span>
+          <span class="flavour-tag">🌱 Ground coriander</span>
+          <span class="flavour-tag">🌱 Cumin (mild)</span>
+          <span class="flavour-tag">🌱 Cardamom</span>
+          <span class="flavour-tag">🧅 Leek greens</span>
+          <span class="flavour-tag">🧅 Spring onion tops</span>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--forest-deep);margin-bottom:16px;">Explore by cuisine</h3>
+      <div class="cuisine-nav">
+        <button class="cuisine-nav-btn" onclick="showTab('classic')"><span>🇬🇧</span><span>Classic British</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('japanese')"><span>🇯🇵</span><span>Japanese</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('chinese')"><span>🇨🇳</span><span>Chinese</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('thai')"><span>🇹🇭</span><span>Thai</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('korean')"><span>🇰🇷</span><span>Korean</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('middleeastern')"><span>🌙</span><span>Middle Eastern</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('southasian')"><span>🇮🇳</span><span>South Asian</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('mediterranean')"><span>🫒</span><span>Mediterranean</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('latinamerican')"><span>🌽</span><span>Latin American</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('african')"><span>🌍</span><span>African</span></button>
+        <button class="cuisine-nav-btn" onclick="showTab('easterneuropean')"><span>🏔️</span><span>Eastern European</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASSIC -->
+  <div class="tab-panel" id="panel-classic">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🇬🇧</div>
+      <div class="cuisine-hero-text">
+        <h2>Classic British & European</h2>
+        <p>Simple, comforting dishes built around baking, poaching, and slow cooking. Flavour comes from fresh herbs and quality ingredients, not heavy fats or heat.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <!-- Recipe 1 -->
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Baked Salmon with Sweet Potato Mash</h3>
+            <div class="recipe-meta">
+              <span class="meta-pill">Serves 2</span>
+              <span class="meta-pill">30 minutes</span>
+              <span class="meta-pill">Fish · Main</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 salmon fillets</li>
+              <li>2 medium sweet potatoes, peeled &amp; cubed</li>
+              <li>1 tbsp olive oil</li>
+              <li>Small bunch fresh dill</li>
+              <li>Small bunch fresh parsley</li>
+              <li>200ml low-sodium vegetable or fish stock</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Preheat oven to 180°C. Place salmon on a lined tray, drizzle with olive oil and scatter with dill. Season lightly.</li>
+              <li><span class="step-num">2</span>Bake 18–20 minutes until just cooked through and flaking at the edges.</li>
+              <li><span class="step-num">3</span>Meanwhile, boil sweet potato cubes for 15 minutes. Drain well.</li>
+              <li><span class="step-num">4</span>Mash with a splash of warm stock until smooth. Season gently.</li>
+              <li><span class="step-num">5</span>Serve salmon on the mash, garnished with fresh parsley.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip">
+          <span class="tip-icon">💡</span>
+          <p>Olive oil gives richness without triggering reflux. Sweet potato is naturally alkaline and wonderfully soothing.</p>
+        </div>
+      </div>
+
+      <!-- Recipe 2 -->
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Turkey Meatballs in Herb Broth</h3>
+            <div class="recipe-meta">
+              <span class="meta-pill">Serves 4</span>
+              <span class="meta-pill">40 minutes</span>
+              <span class="meta-pill">Turkey · Main</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>500g turkey mince</li>
+              <li>1 egg</li>
+              <li>3 tbsp rolled oats (binder)</li>
+              <li>2 tbsp fresh parsley, finely chopped</li>
+              <li>1 tsp fresh thyme leaves</li>
+              <li>1 litre low-sodium chicken stock</li>
+              <li>2 carrots, sliced</li>
+              <li>2 sticks celery, sliced</li>
+              <li>1 leek (green tops only), sliced</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Mix turkey, oats, egg, parsley, thyme and salt. Roll into walnut-sized balls.</li>
+              <li><span class="step-num">2</span>Bring stock to a gentle simmer. Add carrots, celery and leek greens.</li>
+              <li><span class="step-num">3</span>After 5 minutes, carefully drop in meatballs. Simmer for 20 minutes.</li>
+              <li><span class="step-num">4</span>Taste, adjust seasoning and serve in deep bowls.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip">
+          <span class="tip-icon">💡</span>
+          <p>Using only leek green tops (not the white bulb) gives mild onion flavour without the reflux trigger.</p>
+        </div>
+      </div>
+
+      <!-- Recipe 3 -->
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Oat-Crusted Baked Chicken with Green Beans</h3>
+            <div class="recipe-meta">
+              <span class="meta-pill">Serves 2</span>
+              <span class="meta-pill">35 minutes</span>
+              <span class="meta-pill">Chicken · Main</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 chicken breasts</li>
+              <li>4 tbsp rolled oats, roughly blended</li>
+              <li>1 tbsp olive oil</li>
+              <li>1 tsp fresh thyme</li>
+              <li>1 tsp dried oregano</li>
+              <li>200g green beans, trimmed</li>
+              <li>200g new potatoes, halved</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Preheat oven to 190°C. Mix blended oats with thyme, oregano and salt.</li>
+              <li><span class="step-num">2</span>Brush chicken with olive oil, press oat mixture on top to coat.</li>
+              <li><span class="step-num">3</span>Bake 25–28 minutes until golden and cooked through.</li>
+              <li><span class="step-num">4</span>Boil new potatoes 15 min, steam green beans 5 min.</li>
+              <li><span class="step-num">5</span>Serve together with a drizzle of olive oil over the vegetables.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 4 -->
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Chicken &amp; Vegetable Broth</h3>
+            <div class="recipe-meta">
+              <span class="meta-pill">Serves 4</span>
+              <span class="meta-pill">45 minutes</span>
+              <span class="meta-pill">Chicken · Soup</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 chicken thighs, bone-in</li>
+              <li>2 carrots, sliced</li>
+              <li>2 sticks celery, sliced</li>
+              <li>1 parsnip, cubed</li>
+              <li>1 leek (green tops only), sliced</li>
+              <li>1.5 litres cold water</li>
+              <li>Fresh parsley and thyme</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Place chicken in a large pot, cover with cold water. Bring to boil and skim any foam.</li>
+              <li><span class="step-num">2</span>Add all vegetables and herbs. Reduce to a gentle simmer.</li>
+              <li><span class="step-num">3</span>Cook for 35 minutes. Remove chicken, shred meat and discard bones and skin.</li>
+              <li><span class="step-num">4</span>Return shredded chicken to pot. Season and serve.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe 5 -->
+
+      <!-- Recipe 6 -->
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Porridge with Banana &amp; Honey</h3>
+            <div class="recipe-meta">
+              <span class="meta-pill">Serves 1</span>
+              <span class="meta-pill">10 minutes</span>
+              <span class="meta-pill">Vegetarian · Breakfast</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>80g rolled oats</li>
+              <li>300ml oat milk or water</li>
+              <li>1 ripe banana, sliced</li>
+              <li>1 tsp honey</li>
+              <li>Pinch of cinnamon (optional)</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Warm oat milk or water in a small pan over medium heat.</li>
+              <li><span class="step-num">2</span>Stir in oats, cook 4–5 minutes stirring regularly until thick and creamy.</li>
+              <li><span class="step-num">3</span>Pour into a bowl, top with sliced banana, honey and cinnamon.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip">
+          <span class="tip-icon">💡</span>
+          <p>Oats coat the oesophagus gently and banana is alkaline — one of the best possible breakfasts for this condition.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JAPANESE -->
+  <div class="tab-panel" id="panel-japanese">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🇯🇵</div>
+      <div class="cuisine-hero-text">
+        <h2>Japanese</h2>
+        <p>Japanese cooking is a natural fit for oesophagitis — steaming, poaching, and delicate broths are the foundations. Umami depth comes from miso and dashi without any acidity.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Chicken Miso Soup</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">20 minutes</span><span class="meta-pill">Chicken · Soup</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>1 chicken breast, thinly sliced</li>
+              <li>1 tbsp white miso paste (mild, low-sodium)</li>
+              <li>700ml water or light kombu dashi</li>
+              <li>100g silken tofu, cubed</li>
+              <li>Spring onion greens, sliced</li>
+              <li>A few shiitake or enoki mushrooms</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Bring water to a gentle simmer. Add sliced chicken and poach 5–6 minutes.</li>
+              <li><span class="step-num">2</span>Add mushrooms and tofu. Simmer 3 more minutes.</li>
+              <li><span class="step-num">3</span>Remove from heat. Dissolve miso in a ladle of broth, stir back into pot. Do not boil after adding miso.</li>
+              <li><span class="step-num">4</span>Serve topped with spring onion greens.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>White (shiro) miso is mildest and least acidic — avoid red or dark miso.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Steamed Fish with Ginger &amp; Spring Onion</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">20 minutes</span><span class="meta-pill">Fish · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 white fish fillets (sea bass, cod or bream)</li>
+              <li>1 tsp fresh ginger, finely grated</li>
+              <li>3 spring onions (green tops only), in fine strips</li>
+              <li>1 tbsp low-sodium soy sauce</li>
+              <li>1 tbsp sesame oil</li>
+              <li>Jasmine rice to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Place fish in a steamer basket. Scatter ginger and half the spring onion on top.</li>
+              <li><span class="step-num">2</span>Steam over boiling water 8–10 minutes until opaque and just cooked.</li>
+              <li><span class="step-num">3</span>Transfer to plates. Top with remaining spring onion.</li>
+              <li><span class="step-num">4</span>Heat sesame oil in a small pan until just warm, pour over fish with soy sauce.</li>
+              <li><span class="step-num">5</span>Serve immediately with jasmine rice.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Use low-sodium soy sauce and keep the amount small — regular soy can be a trigger due to its acidity.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Chicken Oyakodon (Rice Bowl)</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">25 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>2 chicken thighs, boneless, sliced</li><li>3 eggs, lightly beaten</li><li>300ml low-sodium chicken or dashi stock</li><li>1 tbsp low-sodium soy sauce</li><li>1 tsp mirin (or small pinch of sugar)</li><li>Spring onion greens, sliced</li><li>Steamed white rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Bring stock, soy sauce and mirin to a gentle simmer in a wide pan.</li><li><span class="step-num">2</span>Add chicken slices and cook on medium heat for 8 minutes until cooked through.</li><li><span class="step-num">3</span>Scatter spring onion greens over the chicken.</li><li><span class="step-num">4</span>Pour beaten egg in a circular motion over the surface. Cover and cook on low for 2 minutes until egg is just set but still silky.</li><li><span class="step-num">5</span>Slide directly over steamed rice and serve immediately.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>The key to oyakodon is not overcooking the egg — remove from heat when barely set for the best silky texture.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Salmon Ochazuke (Green Tea Rice Soup)</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">15 min</span><span class="meta-pill">Fish · Light Meal</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>2 portions cooked white rice</li><li>150g cooked salmon fillet, flaked</li><li>400ml mild sencha green tea, brewed and cooled slightly</li><li>1 tsp low-sodium soy sauce</li><li>1 tsp sesame oil</li><li>Spring onion greens, sliced</li><li>A few slices of cucumber</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Brew green tea and allow to cool to a gentle warmth (not boiling).</li><li><span class="step-num">2</span>Place rice in two deep bowls. Arrange flaked salmon and cucumber on top.</li><li><span class="step-num">3</span>Pour warm green tea over the rice until it reaches about halfway up.</li><li><span class="step-num">4</span>Drizzle with soy sauce and sesame oil. Top with spring onion greens.</li><li><span class="step-num">5</span>Serve immediately.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Ochazuke is a traditional Japanese comfort food — warm tea softens the rice into a wonderfully soothing, light meal.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Tofu &amp; Vegetable Nimono (Simmered Dish)</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">30 min</span><span class="meta-pill">Tofu · Side / Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>300g firm tofu, cubed</li><li>1 medium carrot, sliced diagonally</li><li>150g daikon radish, cubed (or turnip)</li><li>100g mangetout or sugarsnap peas</li><li>400ml kombu dashi or low-sodium vegetable stock</li><li>1 tbsp low-sodium soy sauce</li><li>1 tsp mirin</li><li>1 tsp sesame oil</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Bring dashi, soy sauce and mirin to a gentle simmer in a wide pan.</li><li><span class="step-num">2</span>Add carrot and daikon. Simmer 12 minutes until just tender.</li><li><span class="step-num">3</span>Carefully add tofu cubes. Simmer 5 more minutes, spooning broth over the tofu.</li><li><span class="step-num">4</span>Add mangetout for the final 2 minutes.</li><li><span class="step-num">5</span>Drizzle with sesame oil and serve in bowls with the broth.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Nimono (simmered dishes) are among the gentlest preparations in Japanese cooking — everything absorbs the mild broth slowly and stays wonderfully soft.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- CHINESE -->
+  <div class="tab-panel" id="panel-chinese">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🇨🇳</div>
+      <div class="cuisine-hero-text">
+        <h2>Chinese</h2>
+        <p>Congee, steamed dishes, and gently poached proteins are staples of Chinese cooking — and among the most naturally soothing foods for the digestive tract.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Congee with Poached Chicken</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>150g jasmine or short-grain rice</li>
+              <li>1.5 litres low-sodium chicken stock</li>
+              <li>1 chicken breast</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>Spring onion greens, sliced</li>
+              <li>Sesame oil, to drizzle</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Rinse rice and place in a large pot with stock. Bring to boil.</li>
+              <li><span class="step-num">2</span>Reduce to low and simmer uncovered 40 minutes, stirring occasionally, until rice breaks down silky and thick.</li>
+              <li><span class="step-num">3</span>Meanwhile, poach chicken breast in simmering water for 15 minutes. Shred with forks.</li>
+              <li><span class="step-num">4</span>Stir ginger into congee in final 5 minutes.</li>
+              <li><span class="step-num">5</span>Serve topped with shredded chicken, spring onion greens, and a small drizzle of sesame oil.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Congee is one of the most gut-soothing dishes in the world — broken-down rice is incredibly easy to digest.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Steamed Egg Custard (Chawanmushi-Style)</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">25 minutes</span><span class="meta-pill">Egg · Light Meal</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>3 large eggs</li>
+              <li>400ml warm low-sodium chicken or dashi stock</li>
+              <li>1 tsp low-sodium soy sauce</li>
+              <li>50g cooked chicken or prawn, diced fine</li>
+              <li>2 spring onion greens, sliced</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Whisk eggs gently with warm stock and soy sauce — avoid creating bubbles.</li>
+              <li><span class="step-num">2</span>Strain through a fine sieve into heatproof cups or ramekins.</li>
+              <li><span class="step-num">3</span>Add diced chicken or prawn to each cup. Skim any surface bubbles.</li>
+              <li><span class="step-num">4</span>Steam on LOW heat for 12–15 minutes until just set with a gentle wobble in the centre.</li>
+              <li><span class="step-num">5</span>Top with spring onion greens and serve immediately.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>The key is low heat — high heat causes the egg to bubble and become rubbery rather than silky smooth.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Cantonese Steamed Pork Patty with Rice</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">30 min</span><span class="meta-pill">Pork · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>300g lean pork mince</li><li>1 tsp fresh ginger, finely grated</li><li>1 tbsp low-sodium soy sauce</li><li>1 tsp sesame oil</li><li>1 tsp cornflour</li><li>2 tbsp water</li><li>Spring onion greens, to garnish</li><li>Steamed white rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Combine pork mince, ginger, soy sauce, sesame oil, cornflour and water. Mix well in one direction until the mixture becomes slightly sticky.</li><li><span class="step-num">2</span>Transfer to a shallow heatproof plate, spreading into an even patty about 2cm thick.</li><li><span class="step-num">3</span>Place in a steamer over boiling water. Cover and steam for 20 minutes until cooked through.</li><li><span class="step-num">4</span>Garnish with spring onion greens. Serve directly on steamed rice, spooning over the cooking juices.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Mixing the mince in one direction develops a smoother, more tender texture — a traditional Cantonese technique worth the extra minute of effort.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Poached Chicken with Ginger Sesame Broth</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">30 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>2 chicken breasts</li><li>800ml low-sodium chicken stock</li><li>3cm fresh ginger, sliced</li><li>1 tbsp sesame oil</li><li>1 tbsp low-sodium soy sauce</li><li>100g bok choy or pak choi, halved</li><li>Jasmine rice to serve</li><li>Spring onion greens, sliced</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Bring stock and ginger to a gentle simmer. Add chicken breasts and poach on very low heat for 18–20 minutes.</li><li><span class="step-num">2</span>Remove chicken and rest 5 minutes. Strain the broth and return to the pan.</li><li><span class="step-num">3</span>Add bok choy to the broth and simmer 3 minutes until just tender.</li><li><span class="step-num">4</span>Stir sesame oil and soy sauce into the broth.</li><li><span class="step-num">5</span>Slice chicken and serve over rice in bowls with bok choy and broth, topped with spring onion.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Slow-Braised Beef with Daikon</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">2 hrs 30 min</span><span class="meta-pill">Beef · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>600g beef brisket or shin, cut into large chunks</li><li>300g daikon radish, thick rounds</li><li>2 medium carrots, large pieces</li><li>500ml low-sodium beef stock</li><li>2 tbsp low-sodium soy sauce</li><li>1 tsp sesame oil</li><li>2cm fresh ginger, sliced</li><li>1 star anise</li><li>Steamed rice and spring onion greens to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Blanch beef in boiling water for 3 minutes. Drain and rinse — removes impurities for a cleaner broth.</li><li><span class="step-num">2</span>Place beef in a heavy pot with stock, soy sauce, ginger and star anise. Bring to a simmer.</li><li><span class="step-num">3</span>Cover and cook on very low heat for 1 hour 45 minutes.</li><li><span class="step-num">4</span>Add daikon and carrots. Continue simmering covered for a further 30 minutes until everything is very tender.</li><li><span class="step-num">5</span>Remove star anise. Finish with sesame oil and serve over rice with spring onion greens.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>The blanching step keeps the broth light and clear rather than cloudy. Star anise adds gentle warmth without being spicy.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- THAI -->
+  <div class="tab-panel" id="panel-thai">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🇹🇭</div>
+      <div class="cuisine-hero-text">
+        <h2>Thai</h2>
+        <p>Thai cuisine is adapted here by removing fish sauce, chilli, lime, and tamarind — keeping the fragrant coconut and herb character that makes it so distinctive.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Mild Coconut &amp; Pumpkin Soup</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">30 minutes</span><span class="meta-pill">Vegetarian · Soup</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>500g pumpkin or butternut squash, cubed</li>
+              <li>400ml coconut milk</li>
+              <li>400ml low-sodium vegetable stock</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>1 tsp ground turmeric</li>
+              <li>Spring onion greens, to garnish</li>
+              <li>Fresh coriander, to garnish</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Place pumpkin, stock, ginger and turmeric in a pot. Bring to boil, simmer 20 minutes until very soft.</li>
+              <li><span class="step-num">2</span>Blend until smooth with a hand blender.</li>
+              <li><span class="step-num">3</span>Stir in coconut milk and gently warm through — do not boil.</li>
+              <li><span class="step-num">4</span>Season with salt. Serve topped with coriander and spring onion greens.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Turmeric has natural anti-inflammatory properties — a genuinely useful ingredient here, not just decorative.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Ginger Poached Chicken with Jasmine Rice</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">30 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 chicken breasts</li>
+              <li>700ml low-sodium chicken stock</li>
+              <li>2cm piece fresh ginger, sliced</li>
+              <li>150g jasmine rice</li>
+              <li>Spring onion greens, finely sliced</li>
+              <li>1 tsp sesame oil</li>
+              <li>1 tsp low-sodium soy sauce</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Bring stock and ginger to a gentle simmer in a medium saucepan.</li>
+              <li><span class="step-num">2</span>Add chicken breasts. Poach on very low heat (barely simmering) 18–20 minutes.</li>
+              <li><span class="step-num">3</span>Remove chicken, rest 5 minutes then slice thinly.</li>
+              <li><span class="step-num">4</span>Cook jasmine rice according to packet instructions.</li>
+              <li><span class="step-num">5</span>Serve sliced chicken over rice. Drizzle with sesame oil and soy sauce, top with spring onion greens.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Mild Chicken &amp; Coconut Broth</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 3</span><span class="meta-pill">35 minutes</span><span class="meta-pill">Chicken · Soup</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 chicken breasts, sliced</li>
+              <li>400ml coconut milk</li>
+              <li>500ml low-sodium chicken stock</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>1 tsp ground turmeric</li>
+              <li>100g mushrooms, sliced</li>
+              <li>1 tbsp low-sodium soy sauce</li>
+              <li>Fresh coriander and spring onion greens to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Bring stock to a gentle simmer. Add ginger and turmeric.</li>
+              <li><span class="step-num">2</span>Add chicken and mushrooms. Simmer for 15 minutes.</li>
+              <li><span class="step-num">3</span>Stir in coconut milk and soy sauce. Warm through gently — do not boil.</li>
+              <li><span class="step-num">4</span>Serve topped with fresh coriander and spring onion greens.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>This is loosely inspired by Tom Kha Gai, minus the lime juice, lemongrass, and chilli. The coconut milk base remains beautifully soothing.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Pork &amp; Ginger Rice Noodle Soup</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">30 min</span><span class="meta-pill">Pork · Soup</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>200g lean pork tenderloin, thinly sliced</li><li>150g thin rice noodles</li><li>800ml low-sodium chicken stock</li><li>2cm fresh ginger, sliced</li><li>100g bok choy, roughly chopped</li><li>1 tbsp low-sodium soy sauce</li><li>1 tsp sesame oil</li><li>Fresh coriander and spring onion greens to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Bring stock and ginger to a simmer. Add pork slices and poach gently for 8 minutes.</li><li><span class="step-num">2</span>Soak rice noodles in hot water for 5 minutes until soft. Drain.</li><li><span class="step-num">3</span>Add bok choy to the broth and simmer 3 minutes.</li><li><span class="step-num">4</span>Stir in soy sauce and sesame oil.</li><li><span class="step-num">5</span>Place noodles in bowls, ladle broth and pork over the top. Garnish with coriander and spring onion greens.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Coconut &amp; Turmeric Baked Chicken</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">45 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken thighs, bone-in</li><li>200ml coconut milk</li><li>1 tsp ground turmeric</li><li>1 tsp ground coriander</li><li>1 tsp fresh ginger, grated</li><li>1 tbsp low-sodium soy sauce</li><li>Jasmine rice and steamed greens to serve</li><li>Fresh coriander to garnish</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Whisk together coconut milk, turmeric, ground coriander, ginger and soy sauce to make a marinade.</li><li><span class="step-num">2</span>Score the chicken thighs and coat thoroughly. Rest for at least 30 minutes.</li><li><span class="step-num">3</span>Preheat oven to 190°C. Place chicken in a baking dish with the marinade.</li><li><span class="step-num">4</span>Bake for 35–40 minutes, basting halfway, until deeply golden and cooked through.</li><li><span class="step-num">5</span>Serve over jasmine rice with steamed greens and fresh coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>The coconut milk marinade creates a naturally caramelised crust without any butter or high-fat dairy.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- KOREAN -->
+  <div class="tab-panel" id="panel-korean">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🇰🇷</div>
+      <div class="cuisine-hero-text">
+        <h2>Korean</h2>
+        <p>Korean cooking adapted for oesophagitis means leaning into its gentle broth and fermented paste traditions, removing gochujang, kimchi, and vinegar-based elements.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Doenjang Vegetable Broth with Tofu</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">25 minutes</span><span class="meta-pill">Tofu · Soup</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>1 tbsp mild doenjang (fermented soybean paste)</li>
+              <li>600ml water</li>
+              <li>150g firm tofu, cubed</li>
+              <li>1 courgette, diced</li>
+              <li>1 medium potato, diced small</li>
+              <li>Spring onion greens, sliced</li>
+              <li>1 tsp sesame oil</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Bring water to a simmer. Dissolve doenjang in a ladle of water, stir back into pot.</li>
+              <li><span class="step-num">2</span>Add potato first, cook 8 minutes. Add courgette and tofu.</li>
+              <li><span class="step-num">3</span>Simmer another 8 minutes until all vegetables are tender.</li>
+              <li><span class="step-num">4</span>Add sesame oil and spring onion greens. Serve immediately.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Use a mild, small amount of doenjang. If it triggers symptoms, swap for white miso which behaves very similarly.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Samgyetang-Style Chicken &amp; Rice Soup</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">55 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>2 chicken legs, bone-in</li>
+              <li>60g glutinous or short-grain rice (stuffed inside or added to broth)</li>
+              <li>1.2 litres water</li>
+              <li>2cm fresh ginger, sliced</li>
+              <li>2 jujube dates (dried red dates), optional</li>
+              <li>Spring onion greens, to garnish</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Place chicken legs, rice, ginger and jujube in a pot. Cover with water.</li>
+              <li><span class="step-num">2</span>Bring to a boil, skim foam, then reduce to a low simmer.</li>
+              <li><span class="step-num">3</span>Cover and cook for 45 minutes until chicken is very tender and broth is rich.</li>
+              <li><span class="step-num">4</span>Season with salt and serve topped with spring onion greens.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Samgyetang is traditionally eaten as a restorative dish — deeply nourishing and naturally very gentle.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Dakjuk (Chicken Rice Porridge)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>200g short-grain rice</li><li>1.5 litres low-sodium chicken stock</li><li>200g cooked chicken breast, shredded</li><li>1 tsp fresh ginger, grated</li><li>1 tbsp sesame oil</li><li>1 tsp low-sodium soy sauce</li><li>Spring onion greens, to garnish</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Rinse rice well. Place in a pot with stock and bring to a boil.</li><li><span class="step-num">2</span>Reduce heat to low and simmer 35–40 minutes, stirring regularly, until rice breaks down into thick porridge.</li><li><span class="step-num">3</span>Stir in ginger, shredded chicken, soy sauce and sesame oil.</li><li><span class="step-num">4</span>Season with salt. Serve in bowls garnished with spring onion greens.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Korean rice porridge (juk) is one of the first dishes given to people recovering from illness — gentle, warming and deeply satisfying.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Braised Tofu with Vegetables (Dubu Jorim Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">25 min</span><span class="meta-pill">Tofu · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>400g firm tofu, thickly sliced</li><li>1 courgette, thinly sliced</li><li>1 medium carrot, julienned</li><li>2 tbsp low-sodium soy sauce</li><li>1 tsp sesame oil</li><li>1 tsp fresh ginger, grated</li><li>100ml low-sodium vegetable stock</li><li>1 tbsp olive oil</li><li>Spring onion greens and sesame seeds to serve</li><li>Steamed rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Pat tofu slices dry. Pan-fry in olive oil for 3 minutes each side until golden. Remove and set aside.</li><li><span class="step-num">2</span>In the same pan, add carrot and courgette. Stir fry 3 minutes.</li><li><span class="step-num">3</span>Mix soy sauce, sesame oil, ginger and stock together. Pour into the pan.</li><li><span class="step-num">4</span>Nestle tofu back in. Simmer on low for 5 minutes until sauce reduces and coats everything.</li><li><span class="step-num">5</span>Serve over rice, garnished with spring onion greens.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Mild Beef &amp; Radish Soup (Inspired by Seolleongtang)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">2 hrs</span><span class="meta-pill">Beef · Soup</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>500g beef brisket</li><li>300g daikon radish, cubed</li><li>1.5 litres water</li><li>2cm fresh ginger, sliced</li><li>1 tsp sesame oil</li><li>Spring onion greens, sliced</li><li>Salt to taste</li><li>Steamed rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Blanch brisket in boiling water for 5 minutes. Drain and rinse well.</li><li><span class="step-num">2</span>Place brisket and ginger in a large pot with fresh water. Bring to a boil, then reduce to a gentle simmer.</li><li><span class="step-num">3</span>Cook for 1 hour 30 minutes until broth is milky and rich.</li><li><span class="step-num">4</span>Add daikon radish. Continue simmering for 25 minutes until very tender.</li><li><span class="step-num">5</span>Remove brisket and slice thinly. Return to pot. Finish with sesame oil and salt. Serve with rice and spring onion greens.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Seolleongtang is famous for its bone-simmered milky broth — this simplified version uses brisket and creates a wonderfully rich but clean-tasting soup.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- MIDDLE EASTERN -->
+  <div class="tab-panel" id="panel-middleeastern">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🌙</div>
+      <div class="cuisine-hero-text">
+        <h2>Middle Eastern</h2>
+        <p>Middle Eastern cooking is rich in gentle spices — cumin, coriander, turmeric, and cardamom — which build warmth without triggering acid. Adapted to remove harissa, tomato, and citrus.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Moroccan Chicken Tagine (Adapted)</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">55 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>4 chicken thighs, bone-in</li>
+              <li>2 medium carrots, roughly chopped</li>
+              <li>1 tin chickpeas, drained and rinsed</li>
+              <li>1 tsp ground cumin</li>
+              <li>1 tsp ground coriander</li>
+              <li>½ tsp ground turmeric</li>
+              <li>½ tsp ground cinnamon</li>
+              <li>400ml low-sodium chicken stock</li>
+              <li>2 tbsp olive oil</li>
+              <li>Fresh coriander and parsley to serve</li>
+              <li>Couscous or rice to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Heat olive oil in a heavy-bottomed pot or tagine. Brown chicken thighs on both sides, 3–4 minutes per side. Remove and set aside.</li>
+              <li><span class="step-num">2</span>Add all spices to the pot and stir for 30 seconds until fragrant.</li>
+              <li><span class="step-num">3</span>Return chicken, add carrots, chickpeas and stock. Bring to a simmer.</li>
+              <li><span class="step-num">4</span>Cover and cook on low heat for 40 minutes until chicken is very tender.</li>
+              <li><span class="step-num">5</span>Scatter fresh herbs and serve with couscous or rice.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional tagine uses preserved lemon and harissa — both removed here. The cinnamon and cumin provide all the warmth needed.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Lebanese-Style Lamb Kafta with Rice</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 3</span><span class="meta-pill">30 minutes</span><span class="meta-pill">Lamb · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>400g lamb mince</li>
+              <li>3 tbsp fresh parsley, finely chopped</li>
+              <li>½ tsp ground cumin</li>
+              <li>½ tsp ground coriander</li>
+              <li>¼ tsp ground cinnamon</li>
+              <li>¼ tsp ground allspice</li>
+              <li>Salt to taste</li>
+              <li>1 tbsp olive oil</li>
+              <li>Rice and cucumber slices to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Mix lamb mince with parsley, spices and salt until well combined.</li>
+              <li><span class="step-num">2</span>Shape into oval patties or mould around skewers.</li>
+              <li><span class="step-num">3</span>Brush with olive oil and cook on a hot griddle or grill pan, 4–5 minutes each side.</li>
+              <li><span class="step-num">4</span>Rest 3 minutes before serving. Serve with rice and cucumber slices.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional kafta often includes raw onion — omitted here. The spice blend is naturally aromatic enough to not need it.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Slow-Cooked Lamb &amp; Chickpea Stew</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr 45 min</span><span class="meta-pill">Lamb · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>600g lamb shoulder, cubed</li><li>1 tin chickpeas, drained</li><li>2 medium carrots, diced</li><li>1 tsp ground cumin</li><li>1 tsp ground coriander</li><li>½ tsp ground cinnamon</li><li>½ tsp ground turmeric</li><li>500ml low-sodium lamb or chicken stock</li><li>2 tbsp olive oil</li><li>Fresh parsley and rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat olive oil in a heavy casserole. Brown lamb in batches. Remove and set aside.</li><li><span class="step-num">2</span>Add all spices to the pot, stir 30 seconds. Return lamb and add carrots, chickpeas and stock.</li><li><span class="step-num">3</span>Bring to a simmer, cover and cook on low heat for 1 hour 30 minutes until lamb is very tender.</li><li><span class="step-num">4</span>Taste and adjust seasoning. Serve over rice scattered with fresh parsley.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Chicken Freekeh Soup</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 min</span><span class="meta-pill">Chicken · Soup</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>2 chicken thighs, bone-in</li><li>150g freekeh (cracked roasted wheat) or use rice</li><li>1.5 litres low-sodium chicken stock</li><li>1 tsp ground cumin</li><li>½ tsp ground cinnamon</li><li>½ tsp ground allspice</li><li>1 medium carrot, diced</li><li>Fresh parsley to garnish</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Place chicken, stock, carrot and spices in a large pot. Bring to a boil then simmer 25 minutes.</li><li><span class="step-num">2</span>Remove chicken. Add freekeh to the simmering broth and cook 20 minutes until tender.</li><li><span class="step-num">3</span>Shred chicken meat and return to the pot. Discard bones and skin.</li><li><span class="step-num">4</span>Season with salt. Serve in bowls scattered with fresh parsley.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Freekeh is a roasted green wheat grain popular across the Levant — nutty with a slightly smoky flavour. Substitute with rice if unavailable.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Baked Spiced Chicken Thighs with Rice Pilaf</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken thighs, bone-in</li><li>200g basmati rice</li><li>400ml low-sodium chicken stock</li><li>1 tsp ground cumin</li><li>1 tsp ground coriander</li><li>½ tsp ground turmeric</li><li>¼ tsp ground cinnamon</li><li>2 tbsp olive oil</li><li>Fresh parsley and a handful of raisins (optional) to garnish</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Mix spices with olive oil to make a paste. Coat chicken thighs thoroughly. Marinate 30 minutes if possible.</li><li><span class="step-num">2</span>Preheat oven to 190°C. Bake chicken 35–40 minutes until golden and cooked through.</li><li><span class="step-num">3</span>Meanwhile, rinse rice and cook in stock with a pinch of turmeric and cinnamon for 15 minutes until stock is absorbed.</li><li><span class="step-num">4</span>Serve chicken over the pilaf, scattered with fresh parsley and raisins if using.</li></ol></div>
+      </div>
+      
+    </div>
+
+    </div>
+  </div>
+
+  <!-- SOUTH ASIAN -->
+  <div class="tab-panel" id="panel-southasian">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🇮🇳</div>
+      <div class="cuisine-hero-text">
+        <h2>South Asian</h2>
+        <p>South Asian cooking is adapted here to remove chilli heat and tomato — replacing them with gentle spices, coconut milk, and fragrant aromatics. Flavour depth is achieved through layering rather than heat.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Mild Chicken Korma</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">45 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>600g chicken breast, cut into chunks</li>
+              <li>400ml coconut milk</li>
+              <li>200ml low-sodium chicken stock</li>
+              <li>1 tsp ground cumin</li>
+              <li>1 tsp ground coriander</li>
+              <li>½ tsp ground turmeric</li>
+              <li>3 cardamom pods, lightly crushed</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>2 tbsp olive oil</li>
+              <li>Fresh coriander to serve</li>
+              <li>Basmati rice to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Heat olive oil in a pan. Add ginger, cumin, coriander, turmeric and cardamom pods. Stir 1 minute until fragrant.</li>
+              <li><span class="step-num">2</span>Add chicken chunks and cook, turning, for 5 minutes until sealed on all sides.</li>
+              <li><span class="step-num">3</span>Pour in coconut milk and stock. Bring to a gentle simmer.</li>
+              <li><span class="step-num">4</span>Cook uncovered on low heat for 25 minutes until chicken is tender and sauce has thickened slightly.</li>
+              <li><span class="step-num">5</span>Remove cardamom pods. Serve with basmati rice and fresh coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Coconut milk replaces cream here — it behaves similarly in the sauce but is far gentler on the oesophagus.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Sri Lankan Coconut Chicken Curry</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">45 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>600g chicken thighs, boneless, cubed</li>
+              <li>400ml coconut milk</li>
+              <li>200ml low-sodium chicken stock</li>
+              <li>1 tsp ground turmeric</li>
+              <li>1 tsp ground cumin</li>
+              <li>½ tsp ground cinnamon</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>3 curry leaves (optional, very mild)</li>
+              <li>2 tbsp olive oil</li>
+              <li>Fresh coriander and rice to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Heat oil in a deep pan. Add ginger and dry spices, stir 30 seconds until fragrant.</li>
+              <li><span class="step-num">2</span>Add chicken thighs and cook for 5 minutes, turning until lightly coloured.</li>
+              <li><span class="step-num">3</span>Add coconut milk, stock and curry leaves. Stir to combine.</li>
+              <li><span class="step-num">4</span>Simmer uncovered 30 minutes, stirring occasionally, until sauce thickens and chicken is cooked through.</li>
+              <li><span class="step-num">5</span>Serve with rice and fresh coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Sri Lankan curry typically includes green chilli and pandan — both removed here. The turmeric and cinnamon combination still gives it real character.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Lamb Rogan Josh (Mild Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr 30 min</span><span class="meta-pill">Lamb · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>600g boneless lamb shoulder, cubed</li><li>400ml coconut milk</li><li>200ml low-sodium lamb stock</li><li>1 tsp ground coriander</li><li>1 tsp ground cumin</li><li>½ tsp ground turmeric</li><li>½ tsp ground cardamom</li><li>¼ tsp ground cinnamon</li><li>1 tsp fresh ginger, grated</li><li>2 tbsp olive oil</li><li>Fresh coriander and basmati rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat oil in a heavy casserole. Brown lamb in batches and set aside.</li><li><span class="step-num">2</span>Add ginger and all spices to the pot. Stir 1 minute until fragrant.</li><li><span class="step-num">3</span>Return lamb. Pour in coconut milk and stock. Bring to a simmer.</li><li><span class="step-num">4</span>Cover and cook on very low heat for 1 hour 15 minutes until lamb is meltingly tender.</li><li><span class="step-num">5</span>Taste, adjust salt and serve over basmati rice with fresh coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional rogan josh relies on Kashmiri chilli for its red colour and heat — replaced here with turmeric and cardamom for a warm golden sauce.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Chicken &amp; Vegetable Khichdi</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">40 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>150g basmati rice</li><li>100g split red lentils, rinsed</li><li>200g chicken breast, diced</li><li>1 medium carrot, diced</li><li>1 courgette, diced</li><li>900ml low-sodium chicken stock</li><li>1 tsp ground cumin</li><li>½ tsp ground turmeric</li><li>1 tsp fresh ginger, grated</li><li>2 tbsp olive oil</li><li>Fresh coriander to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat olive oil in a large pot. Add ginger, cumin and turmeric. Stir 30 seconds.</li><li><span class="step-num">2</span>Add chicken, rice, lentils, carrot and courgette. Stir to coat in the spices.</li><li><span class="step-num">3</span>Pour in stock. Bring to a boil, then reduce heat to very low.</li><li><span class="step-num">4</span>Cover and cook 25 minutes, stirring occasionally, until rice and lentils are very soft and blended together.</li><li><span class="step-num">5</span>Add more stock if needed. Serve topped with fresh coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Khichdi is one of the most traditionally comforting dishes in South Asian cooking — given to people recovering from illness. Lentils add protein and fibre very gently.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Bengali Mustard Fish (Mild Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 2</span><span class="meta-pill">30 min</span><span class="meta-pill">Fish · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>2 white fish fillets (tilapia, cod or rohu)</li><li>1 tsp mild yellow mustard seeds, ground to a paste with 2 tbsp water</li><li>½ tsp ground turmeric</li><li>200ml coconut milk</li><li>1 tbsp olive oil</li><li>Salt to taste</li><li>Fresh coriander and steamed rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Rub fish gently with turmeric and a pinch of salt. Allow to rest 10 minutes.</li><li><span class="step-num">2</span>Heat olive oil in a wide pan. Lightly sear fish for 2 minutes each side. Remove and set aside.</li><li><span class="step-num">3</span>Add mustard paste to the pan and stir 30 seconds.</li><li><span class="step-num">4</span>Pour in coconut milk. Bring to a gentle simmer and cook 3 minutes.</li><li><span class="step-num">5</span>Return fish to the pan and cook in the sauce for 5 minutes until cooked through. Serve over rice with coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional shorshe maach uses mustard oil and green chilli — replaced here with olive oil and coconut milk, keeping the gentle mustard character without the heat.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- MEDITERRANEAN -->
+  <div class="tab-panel" id="panel-mediterranean">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🫒</div>
+      <div class="cuisine-hero-text">
+        <h2>Mediterranean</h2>
+        <p>The Mediterranean diet is naturally well-suited to oesophagitis — olive oil, fresh herbs, and oven roasting are its foundations. Adapted to remove tomato, lemon, and raw garlic.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Greek-Style Herb-Roasted Chicken Thighs</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>6 chicken thighs, bone-in skin-on</li>
+              <li>3 tbsp olive oil</li>
+              <li>2 tsp dried oregano</li>
+              <li>1 tsp fresh thyme</li>
+              <li>1 tsp ground cumin</li>
+              <li>500g new potatoes, halved</li>
+              <li>2 courgettes, cut into chunks</li>
+              <li>Fresh parsley to serve</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Preheat oven to 200°C. Toss chicken, potatoes and courgette in olive oil, oregano, thyme and cumin.</li>
+              <li><span class="step-num">2</span>Arrange in a large roasting tin, chicken skin-side up.</li>
+              <li><span class="step-num">3</span>Roast for 40–45 minutes until chicken skin is crisp and potatoes are golden.</li>
+              <li><span class="step-num">4</span>Rest 5 minutes. Scatter with fresh parsley to serve.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional Greek lemon-roasted chicken uses a lot of lemon juice — removed here but genuinely not missed thanks to the oregano.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Italian Pollo al Forno with Fennel</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">55 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>4 chicken pieces (legs or thighs)</li>
+              <li>2 fennel bulbs, sliced</li>
+              <li>2 medium carrots, sliced</li>
+              <li>3 tbsp olive oil</li>
+              <li>1 tsp fresh rosemary, chopped</li>
+              <li>1 tsp fresh thyme</li>
+              <li>200ml low-sodium chicken stock</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Preheat oven to 190°C. Brown chicken pieces in olive oil in a heavy oven-proof pan, 3 min each side.</li>
+              <li><span class="step-num">2</span>Remove chicken. Add fennel and carrots to pan, cook 5 minutes until softening.</li>
+              <li><span class="step-num">3</span>Add herbs and stock. Nestle chicken back in, skin-side up.</li>
+              <li><span class="step-num">4</span>Cover and bake 35 minutes. Uncover for final 10 minutes to crisp the skin.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Fennel is one of the most acid-friendly vegetables — it's mildly anise-flavoured, sweet when roasted, and actively soothing for the digestive system.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Spanish-Style Baked Chicken with Olives</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken thighs, bone-in</li><li>100g pitted green olives</li><li>2 medium carrots, roughly chopped</li><li>300g new potatoes, halved</li><li>1 tsp mild sweet paprika</li><li>1 tsp dried thyme</li><li>3 tbsp olive oil</li><li>150ml low-sodium chicken stock</li><li>Fresh parsley to serve</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Preheat oven to 190°C. Toss chicken, potatoes and carrots with olive oil, paprika and thyme.</li><li><span class="step-num">2</span>Arrange in a roasting tin, chicken skin-side up. Pour stock around the sides.</li><li><span class="step-num">3</span>Scatter olives over and around the chicken.</li><li><span class="step-num">4</span>Roast for 40–45 minutes until golden and cooked through.</li><li><span class="step-num">5</span>Scatter with fresh parsley and serve.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Use only mild sweet paprika here — smoked paprika can be a trigger for some people. Green olives add a wonderful briny character without acidity.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Greek Lamb &amp; Orzo Casserole (Giouvetsi Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr 45 min</span><span class="meta-pill">Lamb · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>700g bone-in lamb pieces (shoulder or neck)</li><li>200g orzo pasta (or use rice)</li><li>700ml low-sodium lamb or chicken stock</li><li>1 tsp dried oregano</li><li>½ tsp ground cinnamon</li><li>½ tsp ground allspice</li><li>2 tbsp olive oil</li><li>Salt to taste</li><li>Fresh parsley to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Preheat oven to 180°C. Season lamb with oregano, cinnamon, allspice and salt.</li><li><span class="step-num">2</span>Brown lamb in olive oil in a heavy casserole, 3 minutes per side.</li><li><span class="step-num">3</span>Add 500ml of the stock. Cover and bake 1 hour 15 minutes until lamb is nearly tender.</li><li><span class="step-num">4</span>Remove lid. Stir in orzo and remaining stock. Return to oven uncovered for 20 minutes, stirring once, until orzo is cooked and has absorbed the stock.</li><li><span class="step-num">5</span>Scatter with fresh parsley and serve from the casserole dish.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Giouvetsi traditionally uses tomato paste as the base — removed here and replaced with extra well-seasoned stock. The cinnamon and allspice do the heavy lifting.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Turkish Chicken &amp; Rice Pilaf (Tavu&#x15F; Pilav&#x131;)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">40 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>2 chicken breasts, poached and shredded</li><li>300g long-grain or basmati rice, rinsed</li><li>600ml low-sodium chicken stock</li><li>2 tbsp olive oil</li><li>½ tsp ground turmeric</li><li>½ tsp ground allspice</li><li>½ tsp ground cinnamon</li><li>Salt to taste</li><li>Fresh dill and parsley to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat olive oil in a wide, heavy-based pan. Add turmeric, allspice and cinnamon, stir 30 seconds.</li><li><span class="step-num">2</span>Add rice and stir to coat in the spiced oil for 2 minutes.</li><li><span class="step-num">3</span>Pour in stock. Bring to a boil then reduce to the lowest heat. Cover with a tight lid.</li><li><span class="step-num">4</span>Cook for 18 minutes. Remove from heat and let rest, lid on, for 10 minutes.</li><li><span class="step-num">5</span>Fluff with a fork. Gently fold through shredded chicken and serve with fresh dill and parsley.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>The resting step after cooking is crucial for Turkish pilaf — it finishes the rice with steam rather than direct heat, giving perfectly separate, fluffy grains.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- LATIN AMERICAN -->
+  <div class="tab-panel" id="panel-latinamerican">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🌽</div>
+      <div class="cuisine-hero-text">
+        <h2>Latin American</h2>
+        <p>Latin American cuisine is adapted here to remove chilli, citrus, and tomato-based sauces — keeping the warmth of cumin and the heartiness of root vegetables and slow-cooked stews.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Colombian Sancocho (Chicken &amp; Root Stew)</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 6</span><span class="meta-pill">60 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>1 whole chicken, jointed (or 6 thighs)</li>
+              <li>2 large potatoes, cubed</li>
+              <li>2 medium sweet potatoes, cubed</li>
+              <li>2 medium carrots, sliced</li>
+              <li>2 ears of corn, cut into rounds</li>
+              <li>1.5 litres low-sodium chicken stock</li>
+              <li>1 tsp ground cumin</li>
+              <li>1 tsp ground turmeric</li>
+              <li>Fresh coriander to serve</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Bring stock to a boil in a large pot. Add chicken pieces and cumin. Simmer 20 minutes.</li>
+              <li><span class="step-num">2</span>Add potatoes, sweet potatoes and carrots. Simmer 15 more minutes.</li>
+              <li><span class="step-num">3</span>Add corn and turmeric. Simmer 15 minutes until everything is very tender.</li>
+              <li><span class="step-num">4</span>Season with salt. Serve in deep bowls with fresh coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Sancocho is a traditional Colombian comfort food — naturally suited to this diet as the original version is more about hearty vegetables than heat.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Peruvian Herb-Roasted Chicken</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>4 chicken thighs, bone-in</li>
+              <li>2 tbsp olive oil</li>
+              <li>1 tsp ground cumin</li>
+              <li>1 tsp dried oregano</li>
+              <li>½ tsp ground turmeric</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>Salt to taste</li>
+              <li>Fresh coriander and sweet potato wedges to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Mix olive oil, cumin, oregano, turmeric, ginger and salt into a paste.</li>
+              <li><span class="step-num">2</span>Coat chicken thighs thoroughly. Marinate for at least 30 minutes (or overnight in the fridge).</li>
+              <li><span class="step-num">3</span>Roast at 200°C for 35–40 minutes until skin is crisp and juices run clear.</li>
+              <li><span class="step-num">4</span>Rest 5 minutes. Serve with sweet potato wedges and fresh coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Inspired by Pollo a la Brasa — traditionally made with vinegar and chilli. Both removed here, with ginger adding freshness instead.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Mexican Slow-Cooked Chicken (Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken thighs, bone-in</li><li>1 tsp ground cumin</li><li>½ tsp ground coriander</li><li>½ tsp ground turmeric</li><li>300ml low-sodium chicken stock</li><li>1 medium carrot, diced</li><li>1 medium courgette, diced</li><li>2 tbsp olive oil</li><li>Fresh coriander and rice to serve</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Season chicken with cumin, coriander, turmeric and salt.</li><li><span class="step-num">2</span>Heat olive oil in a heavy pot. Brown chicken on both sides, 4 minutes per side.</li><li><span class="step-num">3</span>Add carrot, courgette and stock. Bring to a simmer.</li><li><span class="step-num">4</span>Cover and cook on low heat for 40 minutes until chicken is very tender.</li><li><span class="step-num">5</span>Serve over rice with fresh coriander, spooning over the cooking sauce.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Argentinian Herb Chicken (Adapted Asado)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">45 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken pieces (legs or thighs)</li><li>4 tbsp olive oil</li><li>3 tbsp fresh parsley, finely chopped</li><li>1 tbsp fresh oregano (or 1 tsp dried)</li><li>1 tsp fresh thyme</li><li>½ tsp ground cumin</li><li>Salt to taste</li><li>Roasted sweet potato and steamed greens to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Mix olive oil, parsley, oregano, thyme and cumin to make a herb oil. Season with salt.</li><li><span class="step-num">2</span>Score the chicken pieces and coat generously with the herb oil. Marinate at least 30 minutes.</li><li><span class="step-num">3</span>Grill on a hot griddle pan or cook under a hot grill for 8–10 minutes per side until cooked through and charred at the edges.</li><li><span class="step-num">4</span>Rest 5 minutes. Serve with roasted sweet potato and steamed greens.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional chimichurri sauce contains vinegar and chilli — omitted here. The herb oil marinade delivers the same fresh, aromatic flavour without the acid.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Brazilian Chicken &amp; Sweet Potato Stew (Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">55 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>600g chicken thighs, boneless, cubed</li><li>2 medium sweet potatoes, cubed</li><li>2 medium carrots, thickly sliced</li><li>400ml coconut milk</li><li>300ml low-sodium chicken stock</li><li>1 tsp ground cumin</li><li>1 tsp ground turmeric</li><li>1 tsp fresh ginger, grated</li><li>2 tbsp olive oil</li><li>Fresh coriander and rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat olive oil in a large pot. Add ginger, cumin and turmeric. Stir 30 seconds.</li><li><span class="step-num">2</span>Add chicken and cook 5 minutes until sealed.</li><li><span class="step-num">3</span>Add sweet potatoes, carrots, coconut milk and stock. Stir to combine.</li><li><span class="step-num">4</span>Bring to a simmer and cook uncovered for 35 minutes until vegetables are very tender and sauce has thickened.</li><li><span class="step-num">5</span>Serve over rice with fresh coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Inspired by Brazilian Moqueca — the coconut milk and turmeric base is very typical of the Bahian region of Brazil.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- AFRICAN -->
+  <div class="tab-panel" id="panel-african">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🌍</div>
+      <div class="cuisine-hero-text">
+        <h2>African</h2>
+        <p>West and East African cuisines are adapted here to keep their distinctive earthy depth — groundnut, cardamom, and ginger — while removing scotch bonnet, tomato paste, and acidic ingredients.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>West African Chicken Groundnut Stew</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>600g chicken thighs, boneless, cubed</li>
+              <li>4 tbsp smooth peanut butter (no added salt/sugar)</li>
+              <li>600ml low-sodium chicken stock</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>1 tsp ground cumin</li>
+              <li>½ tsp ground coriander</li>
+              <li>½ tsp ground turmeric</li>
+              <li>2 medium sweet potatoes, cubed</li>
+              <li>2 tbsp olive oil</li>
+              <li>Fresh coriander and rice to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Heat oil in a large pot. Add ginger and dry spices, stir 30 seconds.</li>
+              <li><span class="step-num">2</span>Add chicken and cook 5 minutes, turning until sealed.</li>
+              <li><span class="step-num">3</span>Whisk peanut butter into the stock until dissolved. Pour over chicken.</li>
+              <li><span class="step-num">4</span>Add sweet potato. Bring to a simmer and cook 30 minutes until thickened and rich.</li>
+              <li><span class="step-num">5</span>Serve over rice with fresh coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional groundnut stew uses scotch bonnet chilli and tomato paste — both removed here. The peanut butter base creates a wonderfully rich, soothing sauce on its own.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Ethiopian Mild Chicken Stew (Doro Wat Adapted)</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">55 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>6 chicken pieces (legs or thighs)</li>
+              <li>1 tsp fresh ginger, grated</li>
+              <li>1 tsp ground cardamom</li>
+              <li>½ tsp ground coriander</li>
+              <li>½ tsp ground cumin</li>
+              <li>¼ tsp ground cinnamon</li>
+              <li>4 hard-boiled eggs, peeled (traditional addition)</li>
+              <li>400ml low-sodium chicken stock</li>
+              <li>2 tbsp olive oil</li>
+              <li>Fresh parsley and rice to serve</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Heat oil in a heavy pot. Add ginger and spices, stir 1 minute.</li>
+              <li><span class="step-num">2</span>Add chicken pieces and brown on all sides, about 6 minutes total.</li>
+              <li><span class="step-num">3</span>Pour in stock. Bring to a simmer, cover and cook 35 minutes.</li>
+              <li><span class="step-num">4</span>Prick the hard-boiled eggs all over with a fork and add to the stew for the final 10 minutes.</li>
+              <li><span class="step-num">5</span>Serve with rice and fresh parsley.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Doro Wat traditionally uses berbere spice (very chilli-heavy) and is served with injera (acidic fermented bread) — both removed here. The cardamom and ginger base is deeply fragrant.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Senegalese Poulet Yassa (Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken pieces, bone-in</li><li>2 leeks (green tops only), thinly sliced</li><li>1 tsp ground cumin</li><li>½ tsp ground coriander</li><li>300ml low-sodium chicken stock</li><li>2 tbsp olive oil</li><li>1 tsp fresh ginger, grated</li><li>Fresh parsley and steamed rice to serve</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Marinate chicken with olive oil, cumin, coriander, ginger and salt for 30 minutes.</li><li><span class="step-num">2</span>Heat a heavy pot and brown chicken on both sides. Remove and set aside.</li><li><span class="step-num">3</span>Add leek greens to the pot and soften for 5 minutes, stirring.</li><li><span class="step-num">4</span>Return chicken and pour in stock. Cover and simmer on low for 35 minutes until very tender.</li><li><span class="step-num">5</span>Serve over steamed rice with fresh parsley.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional Yassa relies on generous lemon and raw onion — both major triggers. Leek greens and spices do a remarkable job of replacing that depth.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>East African Beef &amp; Coconut Curry (Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr 30 min</span><span class="meta-pill">Beef · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>600g beef stewing steak, cubed</li><li>400ml coconut milk</li><li>200ml low-sodium beef stock</li><li>1 tsp ground turmeric</li><li>1 tsp ground cumin</li><li>1 tsp ground coriander</li><li>½ tsp ground cardamom</li><li>1 tsp fresh ginger, grated</li><li>2 medium potatoes, cubed</li><li>2 tbsp olive oil</li><li>Fresh coriander and rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat oil in a heavy casserole. Brown beef in batches and set aside.</li><li><span class="step-num">2</span>Add ginger and all dry spices to the pot. Stir 30 seconds until fragrant.</li><li><span class="step-num">3</span>Return beef, pour in coconut milk and stock. Bring to a simmer.</li><li><span class="step-num">4</span>Cover and cook on low for 1 hour. Add potatoes and cook a further 25 minutes until beef and potatoes are very tender.</li><li><span class="step-num">5</span>Serve over rice with fresh coriander.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Moroccan Lamb &amp; Carrot Tagine with Honey</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">1 hr 45 min</span><span class="meta-pill">Lamb · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>700g bone-in lamb pieces</li><li>4 large carrots, halved lengthways</li><li>1 tbsp honey</li><li>1 tsp ground cumin</li><li>1 tsp ground ginger</li><li>½ tsp ground cinnamon</li><li>½ tsp ground turmeric</li><li>400ml low-sodium lamb or chicken stock</li><li>2 tbsp olive oil</li><li>Fresh coriander and couscous or rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat oil in a tagine or heavy casserole. Brown lamb pieces and set aside.</li><li><span class="step-num">2</span>Add spices to the pot and stir 30 seconds. Return lamb.</li><li><span class="step-num">3</span>Add stock and honey. Bring to a simmer, cover and cook 1 hour.</li><li><span class="step-num">4</span>Nestle carrots in alongside the lamb. Cover and cook a further 35 minutes until everything is very tender and sauce is rich.</li><li><span class="step-num">5</span>Serve with couscous or rice and fresh coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>A small amount of honey is safe for most people with oesophagitis and gives this dish its beautiful Moroccan sweetness.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- EASTERN EUROPEAN -->
+  <div class="tab-panel" id="panel-easterneuropean">
+    <div class="cuisine-hero">
+      <div class="cuisine-hero-icon">🏔️</div>
+      <div class="cuisine-hero-text">
+        <h2>Eastern European</h2>
+        <p>Eastern European cooking is adapted here to remove sour cream, vinegar, and heavy paprika — keeping the comforting slow-cooked character and root vegetable heartiness.</p>
+      </div>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Polish Baked Chicken with Root Vegetables</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">55 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>4 chicken thighs, bone-in</li>
+              <li>3 medium carrots, sliced</li>
+              <li>2 parsnips, peeled &amp; sliced</li>
+              <li>300g new potatoes, halved</li>
+              <li>3 tbsp olive oil</li>
+              <li>1 tsp caraway seeds</li>
+              <li>1 tsp dried marjoram</li>
+              <li>200ml low-sodium chicken stock</li>
+              <li>Large bunch fresh dill, chopped</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Preheat oven to 190°C. Toss vegetables with olive oil, caraway and marjoram. Spread in a roasting tin.</li>
+              <li><span class="step-num">2</span>Season chicken and place on top skin-side up. Pour stock around the sides.</li>
+              <li><span class="step-num">3</span>Cover with foil and bake 35 minutes.</li>
+              <li><span class="step-num">4</span>Remove foil and roast a further 15 minutes until skin is golden.</li>
+              <li><span class="step-num">5</span>Scatter generously with fresh dill before serving.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Dill is the defining herb of Polish and Eastern European cooking — use it generously. It's completely safe for oesophagitis.</p></div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div>
+            <h3>Hungarian Chicken Paprikash (Adapted)</h3>
+            <div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 minutes</span><span class="meta-pill">Chicken · Main</span></div>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-ingredients">
+            <div class="section-label">Ingredients</div>
+            <ul>
+              <li>600g chicken thighs, boneless, cubed</li>
+              <li>1 tbsp mild sweet paprika</li>
+              <li>½ tsp caraway seeds</li>
+              <li>400ml coconut milk</li>
+              <li>200ml low-sodium chicken stock</li>
+              <li>2 medium carrots, sliced</li>
+              <li>2 tbsp olive oil</li>
+              <li>Fresh parsley and rice or mashed potato to serve</li>
+              <li>Salt to taste</li>
+            </ul>
+          </div>
+          <div class="recipe-method">
+            <div class="section-label">Method</div>
+            <ol>
+              <li><span class="step-num">1</span>Heat oil in a heavy pan. Add paprika and caraway seeds, stir 30 seconds.</li>
+              <li><span class="step-num">2</span>Add chicken and cook 5 minutes until sealed on all sides.</li>
+              <li><span class="step-num">3</span>Add carrots, stock and coconut milk. Stir to combine.</li>
+              <li><span class="step-num">4</span>Simmer uncovered for 30 minutes, stirring occasionally, until sauce thickens.</li>
+              <li><span class="step-num">5</span>Season with salt and serve with rice or mashed potato (made with olive oil, not butter). Scatter with parsley.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional paprikash uses sour cream — replaced here with coconut milk. Use only mild sweet paprika, not hot or smoked, which can be a trigger.</p></div>
+      </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Russian Chicken &amp; Vegetable Broth (Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">50 min</span><span class="meta-pill">Chicken · Soup</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>4 chicken thighs, bone-in</li><li>2 medium carrots, diced</li><li>2 medium potatoes, cubed</li><li>2 sticks celery, sliced</li><li>1 leek (green tops only), sliced</li><li>1.5 litres low-sodium chicken stock</li><li>1 bay leaf</li><li>1 tsp dried dill</li><li>Fresh dill and parsley to serve</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Place chicken and stock in a large pot. Bring to a boil and skim any foam.</li><li><span class="step-num">2</span>Add carrots, celery, leek greens, bay leaf and dried dill. Simmer for 25 minutes.</li><li><span class="step-num">3</span>Add potatoes. Cook a further 15 minutes until tender.</li><li><span class="step-num">4</span>Remove chicken, shred meat and return to pot. Discard bones and skin.</li><li><span class="step-num">5</span>Season, remove bay leaf and serve with generous fresh dill and parsley.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Traditional shchi uses cabbage and often sour cream — both removed here. This version is lighter and equally comforting.</p></div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Czech Slow-Braised Beef with Root Vegetables</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">2 hrs 15 min</span><span class="meta-pill">Beef · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>700g beef shin or braising steak, cubed</li><li>3 medium carrots, roughly chopped</li><li>2 parsnips, roughly chopped</li><li>2 medium potatoes, cubed</li><li>500ml low-sodium beef stock</li><li>1 tsp dried thyme</li><li>1 tsp dried marjoram</li><li>½ tsp caraway seeds</li><li>2 tbsp olive oil</li><li>Fresh parsley to serve</li><li>Salt to taste</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Heat olive oil in a heavy casserole. Brown beef in batches. Remove and set aside.</li><li><span class="step-num">2</span>Add thyme, marjoram and caraway seeds. Stir 30 seconds.</li><li><span class="step-num">3</span>Return beef with carrots, parsnips and stock. Bring to a simmer.</li><li><span class="step-num">4</span>Cover and cook on very low heat for 1 hour 30 minutes.</li><li><span class="step-num">5</span>Add potatoes, cover and cook a further 30 minutes until beef is meltingly tender. Season and serve with fresh parsley.</li></ol></div>
+      </div>
+      
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><h3>Georgian Chicken in Walnut Sauce (Satsivi Adapted)</h3><div class="recipe-meta"><span class="meta-pill">Serves 4</span><span class="meta-pill">45 min</span><span class="meta-pill">Chicken · Main</span></div></div>
+      <div class="recipe-body">
+        <div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul><li>600g cooked chicken (poached or roasted), shredded</li><li>150g walnut halves</li><li>250ml low-sodium chicken stock (warm)</li><li>1 tsp ground coriander</li><li>½ tsp ground cinnamon</li><li>½ tsp ground turmeric</li><li>¼ tsp ground cardamom</li><li>1 tsp fresh ginger, grated</li><li>Salt to taste</li><li>Fresh coriander and rice to serve</li></ul></div>
+        <div class="recipe-method"><div class="section-label">Method</div><ol><li><span class="step-num">1</span>Blend walnuts in a food processor until very finely ground (nearly a paste).</li><li><span class="step-num">2</span>Gradually add warm stock to the walnuts, blending until you have a smooth, creamy sauce.</li><li><span class="step-num">3</span>Transfer to a pan and stir in all spices and ginger. Warm gently over low heat for 5 minutes — do not boil.</li><li><span class="step-num">4</span>Add shredded chicken and heat through for 5 more minutes.</li><li><span class="step-num">5</span>Serve over rice with fresh coriander.</li></ol></div>
+      </div>
+      <div class="recipe-tip"><span class="tip-icon">💡</span><p>Satsivi is a Georgian classic — traditionally made with vinegar and served cold. This warm adapted version keeps the gorgeous walnut-spice sauce which is rich, mild and deeply satisfying.</p></div>
+    </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Cooking for Comfort</strong> — An acid-free recipe guide for oesophagitis</p>
+  <p>Triggers vary between individuals. Always follow the guidance of your doctor or dietitian.</p>
+</footer>
+
+<script>
+  function showTab(tabId) {
+    // Update panels
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + tabId).classList.add('active');
+
+    // Update tab buttons
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('[data-tab="' + tabId + '"]').classList.add('active');
+
+    // Scroll tab into view
+    const activeBtn = document.querySelector('[data-tab="' + tabId + '"]');
+    activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+    // Scroll content to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
