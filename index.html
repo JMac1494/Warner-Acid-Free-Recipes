@@ -491,6 +491,61 @@
 
   footer strong { color: var(--gold-light); }
 
+
+  /* SNACKS */
+  .snacks-intro { font-size:14px; color:var(--text-light); line-height:1.7; margin-bottom:32px; }
+  .snack-category-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--forest-deep); margin:32px 0 16px; }
+  .snacks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-bottom:8px; }
+  .snack-card { background:var(--white); border-radius:14px; padding:20px; box-shadow:0 2px 12px rgba(0,0,0,0.06); display:flex; gap:16px; align-items:flex-start; transition:box-shadow 0.2s; }
+  .snack-card:hover { box-shadow:0 5px 20px rgba(0,0,0,0.1); }
+  .snack-emoji { font-size:32px; line-height:1; flex-shrink:0; margin-top:2px; }
+  .snack-info h4 { font-size:14px; font-weight:600; color:var(--forest-deep); margin-bottom:3px; }
+  .snack-info .snack-brand { font-size:12px; color:var(--gold); font-weight:600; margin-bottom:5px; }
+  .snack-info p { font-size:12.5px; color:var(--text-light); line-height:1.55; }
+  .snack-safe-tag { display:inline-block; background:var(--cream); border:1px solid var(--sage-light); border-radius:10px; padding:2px 8px; font-size:11px; color:var(--sage); font-weight:600; margin-top:6px; }
+
+  /* MY RECIPES */
+  .myrecipes-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:32px; }
+  .myrecipes-header-text h2 { font-family:'Playfair Display',serif; font-size:26px; color:var(--forest-deep); margin-bottom:6px; }
+  .myrecipes-header-text p { font-size:14px; color:var(--text-light); line-height:1.6; max-width:560px; }
+  .btn-add-recipe { display:flex; align-items:center; gap:8px; padding:12px 22px; background:var(--forest); color:var(--white); border:none; border-radius:12px; font-family:'Inter',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.18s; white-space:nowrap; }
+  .btn-add-recipe:hover { background:var(--forest-deep); transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+  .myrecipes-empty { text-align:center; padding:60px 20px; background:var(--white); border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
+  .myrecipes-empty .empty-icon { font-size:56px; margin-bottom:16px; }
+  .myrecipes-empty h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--forest-deep); margin-bottom:8px; }
+  .myrecipes-empty p { font-size:14px; color:var(--text-light); max-width:360px; margin:0 auto; line-height:1.6; }
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:1000; align-items:center; justify-content:center; padding:16px; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--white); border-radius:20px; width:100%; max-width:640px; max-height:90vh; overflow-y:auto; padding:32px; box-shadow:0 20px 60px rgba(0,0,0,0.25); }
+  .modal h3 { font-family:'Playfair Display',serif; font-size:24px; color:var(--forest-deep); margin-bottom:6px; }
+  .modal .modal-sub { font-size:13px; color:var(--text-light); margin-bottom:24px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media(max-width:520px){ .form-row { grid-template-columns:1fr; } }
+  .form-group { margin-bottom:16px; }
+  .form-group label { display:block; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--forest); margin-bottom:6px; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; padding:10px 14px; border:1.5px solid var(--cream-dark); border-radius:10px; font-family:'Inter',sans-serif; font-size:14px; color:var(--text); background:var(--cream); transition:border-color 0.15s; outline:none; resize:vertical; }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--sage); background:var(--white); }
+  .form-group textarea { min-height:90px; }
+  .modal-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:24px; padding-top:20px; border-top:1px solid var(--cream-dark); }
+  .btn-cancel { padding:10px 20px; background:none; border:1.5px solid var(--cream-dark); border-radius:10px; font-family:'Inter',sans-serif; font-size:14px; color:var(--text-light); cursor:pointer; transition:all 0.15s; }
+  .btn-cancel:hover { border-color:var(--sage-light); color:var(--text); }
+  .btn-save { padding:10px 24px; background:var(--forest); border:none; border-radius:10px; font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:var(--white); cursor:pointer; transition:all 0.15s; }
+  .btn-save:hover { background:var(--forest-deep); }
+  .my-recipe-card { background:var(--white); border-radius:16px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.07); transition:box-shadow 0.2s; }
+  .my-recipe-card:hover { box-shadow:0 6px 28px rgba(0,0,0,0.11); }
+  .my-recipe-card-header { background:linear-gradient(135deg, var(--forest), var(--sage)); padding:20px 24px; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .my-recipe-card-header h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--white); font-weight:700; line-height:1.3; }
+  .my-recipe-card-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+  .my-recipe-card-actions { display:flex; gap:8px; flex-shrink:0; }
+  .btn-edit, .btn-delete { padding:6px 10px; border:none; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; transition:all 0.15s; }
+  .btn-edit { background:rgba(255,255,255,0.2); color:var(--white); }
+  .btn-edit:hover { background:rgba(255,255,255,0.35); }
+  .btn-delete { background:rgba(255,100,100,0.25); color:#ffcccc; }
+  .btn-delete:hover { background:rgba(255,100,100,0.45); }
+  .my-recipe-card-body { display:grid; grid-template-columns:1fr 1.6fr; }
+  @media(max-width:640px){ .my-recipe-card-body { grid-template-columns:1fr; } }
+  .my-recipe-count { font-size:13px; color:var(--text-light); margin-bottom:20px; }
+  .my-recipe-count strong { color:var(--forest); }
 </style>
 </head>
 <body>
@@ -549,6 +604,12 @@
     </button>
     <button class="tab-btn" role="tab" onclick="showTab('easterneuropean')" data-tab="easterneuropean">
       <span class="tab-flag">🏔️</span> Eastern European
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('snacks')" data-tab="snacks">
+      <span class="tab-flag">🍎</span> Snacks
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('myrecipes')" data-tab="myrecipes">
+      <span class="tab-flag">📖</span> My Recipes
     </button>
   </div>
 </div>
@@ -624,6 +685,8 @@
         <button class="cuisine-nav-btn" onclick="showTab('latinamerican')"><span>🌽</span><span>Latin American</span></button>
         <button class="cuisine-nav-btn" onclick="showTab('african')"><span>🌍</span><span>African</span></button>
         <button class="cuisine-nav-btn" onclick="showTab('easterneuropean')"><span>🏔️</span><span>Eastern European</span></button>
+      <button class="cuisine-nav-btn" onclick="showTab('snacks')"><span>🍎</span><span>Snacks</span></button>
+      <button class="cuisine-nav-btn" onclick="showTab('myrecipes')"><span>📖</span><span>My Recipes</span></button>
       </div>
     </div>
   </div>
@@ -1978,6 +2041,79 @@
     </div>
   </div>
 
+<!-- ===== SNACKS ===== -->
+<div class="tab-panel" id="panel-snacks">
+  <div class="cuisine-hero">
+    <div class="cuisine-hero-icon">🍎</div>
+    <div class="cuisine-hero-text">
+      <h2>Snacks &amp; Between-Meal Bites</h2>
+      <p>15 oesophagitis-friendly snacks you can pick up in UK supermarkets and shops. All gentle on the oesophagus, free from the main acid triggers, and genuinely tasty.</p>
+    </div>
+  </div>
+  <p class="snacks-intro">Always check the label — manufacturers occasionally change recipes. These selections have been chosen for being low-acid, low-fat, and free from the most common reflux triggers. If in doubt, check with your doctor or dietitian.</p>
+  <h3 class="snack-category-title">🍫 Sweet Snacks</h3>
+  <div class="snacks-grid">
+    <div class="snack-card"><div class="snack-emoji">🍌</div><div class="snack-info"><h4>Banana Chips (Unsweetened)</h4><div class="snack-brand">Whitworths / Tesco own-brand</div><p>Dried banana slices with no added sugar or citric acid. Naturally sweet and satisfying — bananas are one of the most alkaline-friendly fruits.</p><span class="snack-safe-tag">Alkaline-friendly</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🥣</div><div class="snack-info"><h4>Nakd Oat &amp; Honey Bar</h4><div class="snack-brand">Nakd (widely available)</div><p>Made from dates, oats and honey with no added sugar, citrus or chocolate. The oat base is soothing. Avoid cocoa or citrus flavours.</p><span class="snack-safe-tag">Oat-based · No citrus</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🍯</div><div class="snack-info"><h4>Manuka or Clear Honey Sticks</h4><div class="snack-brand">Rowse / Holland &amp; Barrett</div><p>Small single-serve honey sticks — naturally soothing for the oesophagus lining. Honey has mild anti-inflammatory properties and is well-tolerated by most people.</p><span class="snack-safe-tag">Anti-inflammatory</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🌾</div><div class="snack-info"><h4>Plain Oat Cakes</h4><div class="snack-brand">Nairn's Original Oatcakes</div><p>Simple, unflavoured oatcakes with no added vinegar, spice or yeast extract. Oats coat and soothe the oesophagus on the way down.</p><span class="snack-safe-tag">Coating · Soothing</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🫐</div><div class="snack-info"><h4>Melon &amp; Grape Snack Pot</h4><div class="snack-brand">Waitrose / M&amp;S / Tesco Finest</div><p>Pre-cut melon (cantaloupe, honeydew) and seedless grapes. Melon is one of the most alkaline fruits. Avoid any packs with citrus or pineapple.</p><span class="snack-safe-tag">Alkaline · Hydrating</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🍪</div><div class="snack-info"><h4>Ginger Nut Biscuits</h4><div class="snack-brand">McVitie's Ginger Nuts</div><p>The ginger here is genuinely digestive-soothing in small amounts. Plain variety only — avoid chocolate-coated versions. Limit to 2–3 at a time.</p><span class="snack-safe-tag">Ginger-soothing</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🥛</div><div class="snack-info"><h4>Alpro Oat Vanilla Pudding Pot</h4><div class="snack-brand">Alpro (most supermarkets)</div><p>A mild oat-based dessert pot with vanilla. Dairy-free, low-acid, and gentle. Check the label to ensure no citric acid is listed.</p><span class="snack-safe-tag">Dairy-free · Low-acid</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🌱</div><div class="snack-info"><h4>Date &amp; Walnut Energy Balls</h4><div class="snack-brand">Bounce / The Primal Pantry</div><p>Whole-food energy balls from dates and nuts — no citrus, chocolate or coffee. Walnuts are anti-inflammatory and dates provide natural sweetness without acidity.</p><span class="snack-safe-tag">Whole food · No additives</span></div></div>
+  </div>
+  <h3 class="snack-category-title">🥨 Savoury Snacks</h3>
+  <div class="snacks-grid">
+    <div class="snack-card"><div class="snack-emoji">🌽</div><div class="snack-info"><h4>Plain Rice Cakes</h4><div class="snack-brand">Kallo / Ryvita Thins Plain</div><p>Light, unflavoured rice cakes with no seasoning, vinegar or spice. One of the simplest and most reliably safe snacks. Top with a little honey or mild nut butter.</p><span class="snack-safe-tag">Neutral · Very gentle</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🥕</div><div class="snack-info"><h4>Baby Carrot &amp; Hummus Snack Pot</h4><div class="snack-brand">Waitrose / Sainsbury's deli range</div><p>Pre-portioned baby carrots with mild hummus. Choose plain or lightly seasoned hummus only — avoid lemon, chilli or roasted red pepper varieties.</p><span class="snack-safe-tag">Alkaline veg · Mild dip</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🌾</div><div class="snack-info"><h4>Organix Oat Bars (Plain)</h4><div class="snack-brand">Organix (Tesco, Sainsbury's, Boots)</div><p>Made with minimal ingredients and no harsh additives. The plain oat varieties are a soft, mild snack that sit very comfortably with oesophagitis.</p><span class="snack-safe-tag">Minimal ingredients</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🫘</div><div class="snack-info"><h4>Baked Edamame (Sea Salt)</h4><div class="snack-brand">Graze / Clearspring (Waitrose)</div><p>Oven-baked soya beans with a light salt seasoning — a protein-rich, low-acid alternative to crisps. Look for plain varieties with no chilli or vinegar.</p><span class="snack-safe-tag">High protein · Low-acid</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🥜</div><div class="snack-info"><h4>Plain Almond Butter Sachets</h4><div class="snack-brand">Pip &amp; Nut / Meridian (most supermarkets)</div><p>Single-serve nut butter sachets with no added salt, sugar or citric acid. Almonds are one of the most alkaline nuts. Eat straight or spread on plain rice cakes.</p><span class="snack-safe-tag">Alkaline nuts · Filling</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🌾</div><div class="snack-info"><h4>Corn Thins (Plain)</h4><div class="snack-brand">Real Foods Corn Thins (Waitrose, Ocado)</div><p>Light, crispy corn-based crackers with no vinegar, spices or acidic additives. Works well with nut butter or sliced avocado.</p><span class="snack-safe-tag">Low-acid · Wheat-free</span></div></div>
+    <div class="snack-card"><div class="snack-emoji">🥒</div><div class="snack-info"><h4>Cucumber &amp; Cottage Cheese</h4><div class="snack-brand">M&amp;S / Waitrose deli, or DIY</div><p>Sliced cucumber with a small pot of plain low-fat cottage cheese. Cucumber is one of the most alkaline vegetables, and cottage cheese is one of the few dairy products generally well-tolerated.</p><span class="snack-safe-tag">Most alkaline veg</span></div></div>
+  </div>
+</div>
+
+<!-- ===== MY RECIPES ===== -->
+<div class="tab-panel" id="panel-myrecipes">
+  <div class="myrecipes-header">
+    <div class="myrecipes-header-text">
+      <h2>My Recipes</h2>
+      <p>Your personal collection of oesophagitis-friendly dishes. Add your own recipes as you develop them — they are saved in your browser and will be here every time you visit.</p>
+    </div>
+    <button class="btn-add-recipe" onclick="openModal()">&#43; Add a Recipe</button>
+  </div>
+  <p class="my-recipe-count" id="recipe-count"></p>
+  <div class="recipes-grid" id="my-recipes-grid"></div>
+  <div class="myrecipes-empty" id="myrecipes-empty" style="display:none;">
+    <div class="empty-icon">&#128214;</div>
+    <h3>No recipes yet</h3>
+    <p>Tap "Add a Recipe" above to save your first oesophagitis-friendly dish. It will appear here and be saved for next time.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <h3 id="modal-title">Add a Recipe</h3>
+    <p class="modal-sub">Fill in the details below. Your recipe will be saved in this browser.</p>
+    <div class="form-row">
+      <div class="form-group"><label>Recipe Name *</label><input type="text" id="f-name" placeholder="e.g. My Chicken Broth"></div>
+      <div class="form-group"><label>Cuisine / Type</label><input type="text" id="f-cuisine" placeholder="e.g. British, Asian, Soup"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Serves</label><input type="text" id="f-serves" placeholder="e.g. 2"></div>
+      <div class="form-group"><label>Cooking Time</label><input type="text" id="f-time" placeholder="e.g. 30 minutes"></div>
+    </div>
+    <div class="form-group"><label>Ingredients *</label><textarea id="f-ingredients" placeholder="Enter one ingredient per line"></textarea></div>
+    <div class="form-group"><label>Method *</label><textarea id="f-method" placeholder="Enter one step per line" style="min-height:110px;"></textarea></div>
+    <div class="form-group"><label>Your Tip (optional)</label><input type="text" id="f-tip" placeholder="e.g. Works great with jasmine rice"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveRecipe()">Save Recipe</button>
+    </div>
+  </div>
+</div>
+
 </div>
 
 <footer>
@@ -2001,7 +2137,178 @@
 
     // Scroll content to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tabId === 'myrecipes') renderMyRecipes();
   }
+
+  // -- MY RECIPES --------------------------------------------------------------
+  const STORAGE_KEY = 'comfortCooking_myRecipes_v1';
+  let editingId = null;
+
+  function loadRecipes() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e) { return []; }
+  }
+
+  function saveRecipes(recipes) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+  }
+
+  function renderMyRecipes() {
+    var recipes = loadRecipes();
+    var grid = document.getElementById('my-recipes-grid');
+    var empty = document.getElementById('myrecipes-empty');
+    var count = document.getElementById('recipe-count');
+    if (!grid) return;
+
+    if (recipes.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      count.textContent = '';
+      return;
+    }
+
+    empty.style.display = 'none';
+    count.innerHTML = 'You have <strong>' + recipes.length + '</strong> saved recipe' + (recipes.length === 1 ? '' : 's') + '.';
+
+    var cards = '';
+    for (var ri = 0; ri < recipes.length; ri++) {
+      var r = recipes[ri];
+      var ingLines = r.ingredients ? r.ingredients.split('\n').filter(function(l){return l.trim();}) : [];
+      var methodLines = r.method ? r.method.split('\n').filter(function(l){return l.trim();}) : [];
+      var ingHtml = '';
+      for (var ii = 0; ii < ingLines.length; ii++) {
+        ingHtml += '<li>' + escHtml(ingLines[ii].trim()) + '</li>';
+      }
+      var mHtml = '';
+      for (var mi = 0; mi < methodLines.length; mi++) {
+        mHtml += '<li><span class="step-num">' + (mi + 1) + '</span>' + escHtml(methodLines[mi].trim()) + '</li>';
+      }
+      var tipHtml = r.tip ? '<div class="recipe-tip"><span class="tip-icon">&#128161;</span><p>' + escHtml(r.tip) + '</p></div>' : '';
+      var metaHtml = '';
+      if (r.serves) metaHtml += '<span class="meta-pill">Serves ' + escHtml(r.serves) + '</span>';
+      if (r.time) metaHtml += '<span class="meta-pill">' + escHtml(r.time) + '</span>';
+      if (r.cuisine) metaHtml += '<span class="meta-pill">' + escHtml(r.cuisine) + '</span>';
+
+      cards += '<div class="my-recipe-card">' +
+        '<div class="my-recipe-card-header">' +
+          '<div>' +
+            '<h3>' + escHtml(r.name) + '</h3>' +
+            '<div class="my-recipe-card-meta">' + metaHtml + '</div>' +
+          '</div>' +
+          '<div class="my-recipe-card-actions">' +
+            '<button class="btn-edit" data-id="' + escHtml(r.id) + '">Edit</button>' +
+            '<button class="btn-delete" data-id="' + escHtml(r.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="my-recipe-card-body">' +
+          '<div class="recipe-ingredients"><div class="section-label">Ingredients</div><ul>' + ingHtml + '</ul></div>' +
+          '<div class="recipe-method"><div class="section-label">Method</div><ol>' + mHtml + '</ol></div>' +
+        '</div>' +
+        tipHtml +
+        '</div>';
+    }
+    grid.innerHTML = cards;
+
+    // Attach event listeners after rendering (avoids all inline onclick quoting issues)
+    var editBtns = grid.querySelectorAll('.btn-edit');
+    for (var ei = 0; ei < editBtns.length; ei++) {
+      editBtns[ei].addEventListener('click', (function(id) {
+        return function() { openModal(id); };
+      })(editBtns[ei].getAttribute('data-id')));
+    }
+    var delBtns = grid.querySelectorAll('.btn-delete');
+    for (var di = 0; di < delBtns.length; di++) {
+      delBtns[di].addEventListener('click', (function(id) {
+        return function() { deleteRecipe(id); };
+      })(delBtns[di].getAttribute('data-id')));
+    }
+  }
+
+
+  function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function openModal(id) {
+    editingId = id || null;
+    const overlay = document.getElementById('modal-overlay');
+    document.getElementById('modal-title').textContent = id ? 'Edit Recipe' : 'Add a Recipe';
+    if (id) {
+      const r = loadRecipes().find(r => r.id === id);
+      if (r) {
+        document.getElementById('f-name').value = r.name || '';
+        document.getElementById('f-cuisine').value = r.cuisine || '';
+        document.getElementById('f-serves').value = r.serves || '';
+        document.getElementById('f-time').value = r.time || '';
+        document.getElementById('f-ingredients').value = r.ingredients || '';
+        document.getElementById('f-method').value = r.method || '';
+        document.getElementById('f-tip').value = r.tip || '';
+      }
+    } else {
+      ['f-name','f-cuisine','f-serves','f-time','f-ingredients','f-method','f-tip'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    }
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    editingId = null;
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  function saveRecipe() {
+    const name = document.getElementById('f-name').value.trim();
+    const ingredients = document.getElementById('f-ingredients').value.trim();
+    const method = document.getElementById('f-method').value.trim();
+    if (!name || !ingredients || !method) {
+      alert('Please fill in the recipe name, ingredients, and method.');
+      return;
+    }
+    const recipes = loadRecipes();
+    if (editingId) {
+      const idx = recipes.findIndex(r => r.id === editingId);
+      if (idx > -1) {
+        recipes[idx] = { ...recipes[idx],
+          name, cuisine: document.getElementById('f-cuisine').value.trim(),
+          serves: document.getElementById('f-serves').value.trim(),
+          time: document.getElementById('f-time').value.trim(),
+          ingredients, method, tip: document.getElementById('f-tip').value.trim()
+        };
+      }
+    } else {
+      recipes.unshift({
+        id: 'r_' + Date.now(),
+        name, cuisine: document.getElementById('f-cuisine').value.trim(),
+        serves: document.getElementById('f-serves').value.trim(),
+        time: document.getElementById('f-time').value.trim(),
+        ingredients, method, tip: document.getElementById('f-tip').value.trim(),
+        created: new Date().toISOString()
+      });
+    }
+    saveRecipes(recipes);
+    renderMyRecipes();
+    closeModal();
+  }
+
+  function editRecipe(id) { openModal(id); }
+
+  function deleteRecipe(id) {
+    if (!confirm('Remove this recipe from your collection?')) return;
+    const recipes = loadRecipes().filter(r => r.id !== id);
+    saveRecipes(recipes);
+    renderMyRecipes();
+  }
+
+  // render on load and re-render when My Recipes tab is shown
+  document.addEventListener('DOMContentLoaded', renderMyRecipes);
+
 </script>
 
 </body>
